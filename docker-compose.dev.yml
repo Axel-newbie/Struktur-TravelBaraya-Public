@@ -1,0 +1,12 @@
+# Khusus laptop pengembang. Jangan dipakai untuk uji REQ-02.
+services:
+  db:
+    ports:
+      - "127.0.0.1:5432:5432"
+    networks:
+      - backend
+      - devnet
+
+networks:
+  devnet: {}
+  

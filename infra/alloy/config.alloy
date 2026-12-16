@@ -1,0 +1,46 @@
+// Grafana Alloy: menerima log lewat syslog UDP lalu meneruskannya ke Loki.
+// Tanpa docker.sock: nginx (proxy, api) dan Laravel mengirim log sendiri ke sini.
+
+// Label tambahan dari header syslog: app (tag/ident pengirim) dan level (severity).
+loki.relabel "syslog" {
+	forward_to = []
+
+	rule {
+		source_labels = ["__syslog_message_app_name"]
+		target_label  = "app"
+	}
+
+	rule {
+		source_labels = ["__syslog_message_severity"]
+		target_label  = "level"
+	}
+}
+
+// nginx mengirim format BSD syslog (RFC 3164). Tag "proxy" atau "api".
+loki.source.syslog "nginx" {
+	listener {
+		address       = "0.0.0.0:1514"
+		protocol      = "udp"
+		syslog_format = "rfc3164"
+		labels        = {job = "nginx"}
+	}
+	relabel_rules = loki.relabel.syslog.rules
+	forward_to    = [loki.write.local.receiver]
+}
+
+// Laravel (Monolog SyslogUdpHandler) mengirim format RFC 5424.
+loki.source.syslog "laravel" {
+	listener {
+		address  = "0.0.0.0:1515"
+		protocol = "udp"
+		labels   = {job = "laravel"}
+	}
+	relabel_rules = loki.relabel.syslog.rules
+	forward_to    = [loki.write.local.receiver]
+}
+
+loki.write "local" {
+	endpoint {
+		url = "http://loki:3100/loki/api/v1/push"
+	}
+}

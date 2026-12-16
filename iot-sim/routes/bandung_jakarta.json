@@ -1,0 +1,15 @@
+{
+  "name": "Bandung - Jakarta via tol (koordinat APROKSIMASI untuk simulasi, bukan geometri jalan asli)",
+  "waypoints": [
+    {"name": "Pool Bandung",        "lat": -6.9175, "lon": 107.6191, "limit_kmh": 30},
+    {"name": "Gerbang Tol Pasteur", "lat": -6.8938, "lon": 107.5726, "limit_kmh": 60},
+    {"name": "Padalarang",          "lat": -6.8420, "lon": 107.4820, "limit_kmh": 90},
+    {"name": "Tol Cipularang",      "lat": -6.7500, "lon": 107.4400, "limit_kmh": 100},
+    {"name": "Purwakarta",          "lat": -6.6000, "lon": 107.4350, "limit_kmh": 100},
+    {"name": "Rest Area Cikampek",  "lat": -6.4140, "lon": 107.4560, "limit_kmh": 60, "dwell_s": 120},
+    {"name": "Karawang Barat",      "lat": -6.3070, "lon": 107.3000, "limit_kmh": 100},
+    {"name": "Bekasi Timur",        "lat": -6.2480, "lon": 107.0300, "limit_kmh": 100},
+    {"name": "Cawang",              "lat": -6.2420, "lon": 106.8680, "limit_kmh": 60},
+    {"name": "Pool Jakarta",        "lat": -6.2440, "lon": 106.8000, "limit_kmh": 30}
+  ]
+}

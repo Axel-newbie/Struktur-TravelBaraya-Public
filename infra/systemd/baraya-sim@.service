@@ -1,0 +1,17 @@
+    [Unit]
+    Description=Simulator tracker Baraya BRY-TRK-%i
+    After=docker.service
+    Wants=docker.service
+
+    [Service]
+    Type=simple
+    User=auditti
+    WorkingDirectory=/home/auditti/TravelBaraya
+    ExecStart=/usr/bin/python3 iot-sim/tracker_sim.py --device BRY-TRK-%i --duration 3600 --interval-moving 5 --interval-idle 5 --no-latency
+    Restart=always
+    RestartSec=5
+    NoNewPrivileges=true
+    PrivateTmp=true
+
+    [Install]
+    WantedBy=multi-user.target

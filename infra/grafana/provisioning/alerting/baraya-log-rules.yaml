@@ -1,0 +1,40 @@
+apiVersion: 1
+groups:
+  - orgId: 1
+    name: log
+    folder: Baraya
+    interval: 1m
+    rules:
+      - uid: baraya-waf-blokir
+        title: Lonjakan request diblokir WAF
+        condition: C
+        for: 0s
+        noDataState: OK
+        execErrState: Error
+        labels:
+          severity: medium
+        annotations:
+          summary: Lebih dari 20 request diblokir WAF dalam 5 menit (indikasi pemindaian atau percobaan serangan).
+        data:
+          - refId: A
+            relativeTimeRange: { from: 300, to: 0 }
+            datasourceUid: baraya-loki
+            model:
+              refId: A
+              queryType: instant
+              expr: 'sum(count_over_time({job="nginx"} | json | waf="1" [5m]))'
+          - refId: B
+            datasourceUid: __expr__
+            model:
+              refId: B
+              type: reduce
+              expression: A
+              reducer: last
+          - refId: C
+            datasourceUid: __expr__
+            model:
+              refId: C
+              type: threshold
+              expression: B
+              conditions:
+                - evaluator: { type: gt, params: [20] }

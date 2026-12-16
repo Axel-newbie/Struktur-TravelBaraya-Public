@@ -1,0 +1,31 @@
+secrets:
+  - id: private-key
+    paths:
+      - "etc/ssl/private/ssl-cert-snakeoil.key"
+      - "/etc/ssl/private/ssl-cert-snakeoil.key"
+    statement: "Kunci snakeoil bawaan paket ssl-cert Debian di layer image dasar postgres. Sudah dihapus dari filesystem akhir (rm di Dockerfile), dan Postgres berjalan dengan ssl=off."
+vulnerabilities:
+  - id: CVE-2026-78661
+    paths:
+      - "usr/share/grafana/data/plugins-bundled/grafana-postgresql-datasource/gpx_grafana_postgresql_datasource_linux_amd64"
+      - "usr/share/grafana/data/plugins-bundled/loki/gpx_grafana-loki-datasource_linux_amd64"
+    statement: "golang.org/x/net/html (DoS lewat HTML buatan) di plugin datasource PostgreSQL dan Loki bawaan Grafana 13.3.1; perbaikan (x/net 0.62.0) belum ada di image resmi. Plugin PostgreSQL hanya berbicara protokol PostgreSQL ke db internal, plugin Loki hanya memanggil API Loki internal (http://loki:3100, network backend); keduanya tidak mem-parse HTML dari pengguna. Plugin bawaan lain yang membawa CVE sama sudah dihapus di infra/grafana/Dockerfile. Tinjau ulang saat Grafana baru rilis."
+    expired_at: 2026-12-31
+  - id: CVE-2026-137181
+    paths:
+      - "usr/share/grafana/bin/grafana"
+    statement: "Pustaka openfga v1.18.3 tertanam di biner Grafana 13.3.2; perbaikan (openfga 1.23.0) belum ada di image resmi Grafana. Flag fitur zanzana tidak diset di docker-compose.yml, infra/, maupun lingkungan kontainer (dicek 5 Des 2026). Tinjau ulang saat Grafana baru rilis."
+    expired_at: 2026-12-31
+  - id: CVE-2026-116591
+    paths:
+      - "usr/share/grafana/data/plugins-bundled/loki/gpx_grafana-loki-datasource_linux_amd64"
+    statement: "klauspost/compress v1.20.0 (zstd, DoS lewat aliran buatan) tertanam di plugin Loki bawaan Grafana 13.3.2; perbaikan di library 1.20.2, belum ada di image resmi 13.3.2 yang kita pin (Grafana 13.4 belum diuji). Plugin hanya memanggil API Loki internal (http://loki:3100, network backend). Belum diverifikasi apakah jalur dekompresi zstd plugin dipakai untuk respons Loki; paparan dibatasi oleh sumber data yang internal. Tinjau ulang saat Grafana baru rilis."
+    expired_at: 2026-12-31
+  - id: GHSA-vf52-ppm4-c35w
+    paths:
+      - "usr/bin/alloy"
+    statement: "OpenTelemetry Collector configgrpc v1.70.0 dan confighttp v0.164.0 tertanam di grafana/alloy:v1.22.0 (dekoder zstd di jalur terima OTLP bisa menghabiskan memori). Perbaikan 1.71.0 belum dipakai rilis Alloy mana pun (v1.22 rilis terbaru per 12 Des 2026; sumber: catatan Chainguard, bukan dokumen Grafana). infra/alloy/config.alloy tidak memuat komponen otelcol.* dan hanya memakai loki.source.syslog (nginx, laravel); server HTTP Alloy hanya listen di 127.0.0.1:12345 (dicek 12 Des 2026). Tinjau ulang saat Alloy baru rilis."
+    expired_at: 2026-12-31
+  - id: CVE-2026-136270
+    statement: "glibc (eskalasi hak lewat program AT_SECURE dengan OUTPUT_CHARSET) di image resmi grafana/alloy:v1.22.0 (Ubuntu 24.04); perbaikan 2.39-0ubuntu8.13 belum ada di image resmi. Kontainer berjalan non-root (473), cap_drop ALL, no-new-privileges, dan read_only, jadi bit setuid tidak memberi hak tambahan (mitigasi, belum diuji). Entri tanpa path karena temuan paket OS. Tinjau ulang saat image Alloy baru rilis."
+    expired_at: 2026-12-31

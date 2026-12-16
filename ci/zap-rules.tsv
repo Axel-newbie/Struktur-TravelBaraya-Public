@@ -1,0 +1,27 @@
+# Aturan gerbang DAST untuk zap-baseline.py (dipakai ci/run-zap.sh). Kolom dipisah TAB.
+# FAIL = memblokir pipeline, WARN = dilaporkan saja, IGNORE = tidak ditampilkan. Aturan yang tidak ada di sini = WARN.
+# Header keamanan (dipasang di infra/proxy/default.conf)
+10020	FAIL	Missing Anti-clickjacking Header
+10021	FAIL	X-Content-Type-Options Header Missing
+10035	FAIL	Strict-Transport-Security Header Not Set
+10038	FAIL	Content Security Policy (CSP) Header Not Set
+10063	FAIL	Permissions Policy Header Not Set
+# Cookie (aplikasi memakai JWT di header Authorization; cookie baru akan langsung terdeteksi)
+10010	FAIL	Cookie No HttpOnly Flag
+10011	FAIL	Cookie Without Secure Flag
+10054	FAIL	Cookie without SameSite Attribute
+# Kebocoran informasi
+10036	FAIL	Server Leaks Version Information via Server HTTP Response Header Field
+10037	FAIL	Server Leaks Information via X-Powered-By HTTP Response Header Field
+10023	FAIL	Information Disclosure - Debug Error Messages
+10024	FAIL	Information Disclosure - Sensitive Information in URL
+90022	FAIL	Application Error Disclosure
+10098	FAIL	Cross-Domain Misconfiguration
+10105	FAIL	Weak Authentication Method
+# Diterima dengan alasan (lihat docs/dast.md)
+10055	WARN	CSP: unsafe-inline dibutuhkan static export Next.js
+10202	WARN	Absence of Anti-CSRF Tokens: login memakai fetch JSON dan JWT, bukan form ber-cookie
+10027	WARN	Information Disclosure - Suspicious Comments: komentar di bundle JS pihak ketiga
+90004	WARN	Insufficient Site Isolation Against Spectre Vulnerability
+10109	IGNORE	Modern Web Application (informasi)
+10112	IGNORE	Session Management Response Identified (informasi)

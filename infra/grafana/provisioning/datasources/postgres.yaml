@@ -1,0 +1,18 @@
+apiVersion: 1
+datasources:
+  - name: Baraya PostgreSQL
+    uid: baraya-pg
+    type: grafana-postgresql-datasource
+    access: proxy
+    url: db:5432
+    user: grafana_ro
+    isDefault: true
+    editable: false
+    jsonData:
+      database: baraya
+      sslmode: disable
+      postgresVersion: 1500
+      timescaledb: false
+      maxOpenConns: 5
+    secureJsonData:
+      password: $__file{/run/secrets/grafana_db_password}

@@ -1,0 +1,60 @@
+title = "Baraya Travel - aturan Gitleaks"
+
+# Aturan bawaan Gitleaks (kunci cloud, token Git, private key, dst.) tetap aktif.
+[extend]
+useDefault = true
+
+# ---- Aturan khusus proyek: sesuai komponen pada desain (proxy, api, db, secrets) ----
+
+[[rules]]
+id = "baraya-env-file-committed"
+description = ".env berisi secret runtime dan tidak boleh masuk repo (pakai .env.example)"
+path = '''(?i)(^|/)\.env(\.(local|dev|development|test|staging|prod|production))?$'''
+tags = ["baraya", "file"]
+
+[[rules]]
+id = "baraya-key-material-file"
+description = "Kunci privat/keystore atau isi folder secrets/ dan pki/out tidak boleh di-commit"
+path = '''(?i)(\.(key|p12|pfx|jks)$|(^|/)(secrets|pki/out)/)'''
+tags = ["baraya", "file", "pki"]
+
+[[rules]]
+id = "baraya-compose-plaintext-secret"
+description = "Secret ditulis langsung di compose/Dockerfile/.env; pakai Docker secrets (*_FILE=/run/secrets/...)"
+regex = '''(?i)\b(?:POSTGRES_PASSWORD|DB_PASSWORD|DATABASE_PASSWORD|MYSQL_ROOT_PASSWORD|APP_KEY|JWT_(?:SECRET|PRIVATE_KEY|KEY)|SECRET_KEY|API_KEY|SESSION_SECRET)\b[ \t]*[:=][ \t]*["']?([^\s"'#$][^\s"'#]{3,})'''
+path = '''(?i)(compose[^/]*\.ya?ml|Dockerfile[^/]*|\.env[^/]*)$'''
+secretGroup = 1
+tags = ["baraya", "docker", "secret"]
+  [[rules.allowlists]]
+  description = "Rujukan ke Docker secrets atau placeholder bukan secret"
+  regexes = ['''^/run/secrets/''', '''(?i)change_?me|example|placeholder|your[_-]''']
+
+[[rules]]
+id = "baraya-db-url-password"
+description = "Connection string database memuat password literal"
+regex = '''(?i)postgres(?:ql)?(?:\+\w+)?://[^:/\s@]+:([^@\s/]{3,})@'''
+secretGroup = 1
+tags = ["baraya", "database", "secret"]
+  [[rules.allowlists]]
+  description = "Interpolasi variabel atau placeholder"
+  regexes = ['''^\$\{''', '''(?i)change_?me|example|placeholder|password|x{4,}''']
+
+[[rules]]
+id = "baraya-jwt-signing-secret"
+description = "Secret/kunci penandatangan JWT ditulis literal di kode atau konfigurasi (REQ-03)"
+regex = '''(?i)\b(?:jwt[_-]?(?:secret|signing[_-]?key|private[_-]?key)|signing[_-]?secret)\b["']?\s*[:=]\s*["']([^"'\s]{8,})["']'''
+secretGroup = 1
+tags = ["baraya", "jwt", "secret"]
+  [[rules.allowlists]]
+  description = "Placeholder"
+  regexes = ['''(?i)change_?me|example|placeholder|your[_-]|<.*>''']
+
+# ---- Pengecualian global (sengaja sempit) ----
+[[allowlists]]
+description = "Berkas yang bukan sumber kebocoran"
+paths = [
+  '''(^|/)\.gitleaks\.toml$''',
+  '''(^|/)reports/''',
+  '''(^|/)package-lock\.json$''',
+  '''(^|/)(composer\.lock|yarn\.lock|pnpm-lock\.yaml)$''',
+]

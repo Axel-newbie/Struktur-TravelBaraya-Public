@@ -1,0 +1,91 @@
+apiVersion: 1
+groups:
+  - orgId: 1
+    name: keamanan
+    folder: Baraya
+    interval: 1m
+    rules:
+      - uid: baraya-device-ditolak
+        title: Lonjakan perangkat ditolak
+        condition: C
+        for: 0s
+        noDataState: OK
+        execErrState: Error
+        labels:
+          severity: high
+        annotations:
+          summary: Lebih dari 5 koneksi tracker ditolak dalam 5 menit (sertifikat dicabut, tidak terdaftar, atau CN tidak cocok).
+        data:
+          - refId: A
+            relativeTimeRange: { from: 300, to: 0 }
+            datasourceUid: baraya-pg
+            model:
+              refId: A
+              editorMode: code
+              rawQuery: true
+              format: table
+              rawSql: "SELECT count(*)::float AS value FROM audit_log WHERE event = 'device_ditolak' AND at > now() - interval '5 minutes'"
+          - refId: C
+            datasourceUid: __expr__
+            model:
+              refId: C
+              type: threshold
+              expression: A
+              conditions:
+                - evaluator: { type: gt, params: [5] }
+      - uid: baraya-login-gagal
+        title: Lonjakan login gagal
+        condition: C
+        for: 0s
+        noDataState: OK
+        execErrState: Error
+        labels:
+          severity: medium
+        annotations:
+          summary: Lebih dari 10 login gagal dalam 5 menit (indikasi brute force atau credential stuffing).
+        data:
+          - refId: A
+            relativeTimeRange: { from: 300, to: 0 }
+            datasourceUid: baraya-pg
+            model:
+              refId: A
+              editorMode: code
+              rawQuery: true
+              format: table
+              rawSql: "SELECT count(*)::float AS value FROM audit_log WHERE event = 'login_gagal' AND at > now() - interval '5 minutes'"
+          - refId: C
+            datasourceUid: __expr__
+            model:
+              refId: C
+              type: threshold
+              expression: A
+              conditions:
+                - evaluator: { type: gt, params: [10] }
+      - uid: baraya-bola
+        title: Percobaan akses lintas pool
+        condition: C
+        for: 0s
+        noDataState: OK
+        execErrState: Error
+        labels:
+          severity: high
+        annotations:
+          summary: Ada pengguna yang mencoba membuka data pool lain (threat #176).
+        data:
+          - refId: A
+            relativeTimeRange: { from: 300, to: 0 }
+            datasourceUid: baraya-pg
+            model:
+              refId: A
+              editorMode: code
+              rawQuery: true
+              format: table
+              rawSql: "SELECT count(*)::float AS value FROM audit_log WHERE event = 'bola_ditolak' AND at > now() - interval '5 minutes'"
+          - refId: C
+            datasourceUid: __expr__
+            model:
+              refId: C
+              type: threshold
+              expression: A
+              conditions:
+                - evaluator: { type: gt, params: [0] }

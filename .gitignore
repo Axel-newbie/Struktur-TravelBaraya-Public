@@ -1,0 +1,22 @@
+# secret & materi kunci: JANGAN pernah di-commit (Gitleaks juga memblokir)
+.env
+.env.*
+!.env.example
+infra/secrets/*
+!infra/secrets/.gitkeep
+infra/proxy/certs/
+secrets/
+*.key
+*.p12
+*.pfx
+*.jks
+iot-sim/pki/out/
+# dependensi & build
+node_modules/
+vendor/
+.next/
+# keluaran lokal
+reports/
+out/
+__pycache__/
+*.pyc
