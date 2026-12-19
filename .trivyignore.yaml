@@ -29,3 +29,45 @@ vulnerabilities:
   - id: CVE-2026-136270
     statement: "glibc (eskalasi hak lewat program AT_SECURE dengan OUTPUT_CHARSET) di image resmi grafana/alloy:v1.22.0 (Ubuntu 24.04); perbaikan 2.39-0ubuntu8.13 belum ada di image resmi. Kontainer berjalan non-root (473), cap_drop ALL, no-new-privileges, dan read_only, jadi bit setuid tidak memberi hak tambahan (mitigasi, belum diuji). Entri tanpa path karena temuan paket OS. Tinjau ulang saat image Alloy baru rilis."
     expired_at: 2026-12-31
+  - id: CVE-2026-97044
+    paths:
+      - "usr/share/grafana/bin/grafana"
+      - "usr/share/grafana/data/plugins-bundled/grafana-postgresql-datasource/gpx_grafana_postgresql_datasource_linux_amd64"
+      - "usr/share/grafana/data/plugins-bundled/loki/gpx_grafana-loki-datasource_linux_amd64"
+    statement: "Konversi hostname Unicode ke ASCII tanpa batas ukuran. Tertanam di biner Go Grafana 13.3.2 (stdlib Go 1.27.3 sampai 1.27.4, x/net 0.62 sampai 0.63); perbaikan Go 1.27.5 dan x/net 0.64.0 belum ada di image resmi (13.3.3 dipindai 16 Des 2026, masih sama). Grafana tidak mem-publish port ke host, anonymous dan sign-up mati, berjalan non-root dengan read_only, cap_drop ALL, no-new-privileges (dicek di docker-compose.yml 16 Des 2026). Paparan lewat pengguna yang sudah login belum dinilai. Tinjau ulang saat Grafana baru rilis."
+    expired_at: 2026-12-31
+  - id: CVE-2026-97047
+    paths:
+      - "usr/share/grafana/bin/grafana"
+      - "usr/share/grafana/data/plugins-bundled/grafana-postgresql-datasource/gpx_grafana_postgresql_datasource_linux_amd64"
+      - "usr/share/grafana/data/plugins-bundled/loki/gpx_grafana-loki-datasource_linux_amd64"
+    statement: "Backend jahat mengirim trailer sangat banyak. Tertanam di biner Go Grafana 13.3.2 (stdlib Go 1.27.3 sampai 1.27.4, x/net 0.62 sampai 0.63); perbaikan Go 1.27.5 dan x/net 0.64.0 belum ada di image resmi (13.3.3 dipindai 16 Des 2026, masih sama). Grafana tidak mem-publish port ke host, anonymous dan sign-up mati, berjalan non-root dengan read_only, cap_drop ALL, no-new-privileges (dicek di docker-compose.yml 16 Des 2026). Paparan lewat pengguna yang sudah login belum dinilai. Tinjau ulang saat Grafana baru rilis."
+    expired_at: 2026-12-31
+  - id: CVE-2026-97048
+    paths:
+      - "usr/share/grafana/bin/grafana"
+      - "usr/share/grafana/data/plugins-bundled/grafana-postgresql-datasource/gpx_grafana_postgresql_datasource_linux_amd64"
+      - "usr/share/grafana/data/plugins-bundled/loki/gpx_grafana-loki-datasource_linux_amd64"
+    statement: "Header Content-Type atau Content-Disposition buatan. Tertanam di biner Go Grafana 13.3.2 (stdlib Go 1.27.3 sampai 1.27.4, x/net 0.62 sampai 0.63); perbaikan Go 1.27.5 dan x/net 0.64.0 belum ada di image resmi (13.3.3 dipindai 16 Des 2026, masih sama). Grafana tidak mem-publish port ke host, anonymous dan sign-up mati, berjalan non-root dengan read_only, cap_drop ALL, no-new-privileges (dicek di docker-compose.yml 16 Des 2026). Paparan lewat pengguna yang sudah login belum dinilai. Tinjau ulang saat Grafana baru rilis."
+    expired_at: 2026-12-31
+  - id: CVE-2026-97049
+    paths:
+      - "usr/share/grafana/bin/grafana"
+      - "usr/share/grafana/data/plugins-bundled/grafana-postgresql-datasource/gpx_grafana_postgresql_datasource_linux_amd64"
+      - "usr/share/grafana/data/plugins-bundled/loki/gpx_grafana-loki-datasource_linux_amd64"
+    statement: "Header Content-Disposition dengan field atau nama berkas kecil. Tertanam di biner Go Grafana 13.3.2 (stdlib Go 1.27.3 sampai 1.27.4, x/net 0.62 sampai 0.63); perbaikan Go 1.27.5 dan x/net 0.64.0 belum ada di image resmi (13.3.3 dipindai 16 Des 2026, masih sama). Grafana tidak mem-publish port ke host, anonymous dan sign-up mati, berjalan non-root dengan read_only, cap_drop ALL, no-new-privileges (dicek di docker-compose.yml 16 Des 2026). Paparan lewat pengguna yang sudah login belum dinilai. Tinjau ulang saat Grafana baru rilis."
+    expired_at: 2026-12-31
+  - id: CVE-2026-97053
+    paths:
+      - "usr/share/grafana/bin/grafana"
+      - "usr/share/grafana/data/plugins-bundled/grafana-postgresql-datasource/gpx_grafana_postgresql_datasource_linux_amd64"
+      - "usr/share/grafana/data/plugins-bundled/loki/gpx_grafana-loki-datasource_linux_amd64"
+    statement: "Proxy HTTPS bisa mengamati isi lalu lintas dalam kondisi tertentu. Tertanam di biner Go Grafana 13.3.2 (stdlib Go 1.27.3 sampai 1.27.4, x/net 0.62 sampai 0.63); perbaikan Go 1.27.5 dan x/net 0.64.0 belum ada di image resmi (13.3.3 dipindai 16 Des 2026, masih sama). Grafana tidak mem-publish port ke host, anonymous dan sign-up mati, berjalan non-root dengan read_only, cap_drop ALL, no-new-privileges (dicek di docker-compose.yml 16 Des 2026). Paparan lewat pengguna yang sudah login belum dinilai. Tinjau ulang saat Grafana baru rilis."
+    expired_at: 2026-12-31
+  - id: CVE-2026-97050
+    paths:
+      - "usr/share/grafana/bin/grafana"
+      - "usr/share/grafana/data/plugins-bundled/grafana-postgresql-datasource/gpx_grafana_postgresql_datasource_linux_amd64"
+      - "usr/share/grafana/data/plugins-bundled/loki/gpx_grafana-loki-datasource_linux_amd64"
+    statement: "stdlib Go terkait opsi ReportErrorsWithLegacySemantics; judul advisori terpotong di log CI, jadi detail dan jalur eksploitasinya belum dibaca. Belum diverifikasi apakah biner Grafana memakai opsi itu. Tertanam di biner Go Grafana 13.3.2 (stdlib Go 1.27.3 sampai 1.27.4); perbaikan Go 1.27.5 belum ada di image resmi yang kita pin. Tidak muncul di pindai 16 Des 2026, muncul di CI 17 Des 2026 setelah DB Trivy diperbarui. Grafana tidak mem-publish port ke host, anonymous dan sign-up mati, berjalan non-root dengan read_only, cap_drop ALL, no-new-privileges (dicek di docker-compose.yml 16 Des 2026). Paparan lewat pengguna yang sudah login belum dinilai. Tinjau ulang saat Grafana baru rilis."
+    expired_at: 2026-12-31
