@@ -2,3 +2,4 @@
 # Paksa akhir baris LF supaya clone di Windows tidak menghasilkan error $'\r'.
 *.sh                    text eol=lf
 ci/git-hooks/pre-commit text eol=lf
+*.env                   text eol=lf
