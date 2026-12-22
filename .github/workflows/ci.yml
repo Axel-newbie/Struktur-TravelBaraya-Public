@@ -76,6 +76,8 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      - name: Self-test gerbang (ERROR harus merah, WARNING hijau)
+        run: python3 ci/semgrep_gate.py --selftest
       - run: ci/install-tools.sh semgrep
       - name: Semgrep
         run: |
@@ -233,6 +235,8 @@ jobs:
           npm run build
       - name: Nyalakan aplikasi (secret sekali pakai, hanya di runner)
         run: ci/dast-up.sh
+      - name: Validasi aturan gerbang ZAP (rule header inti harus FAIL)
+        run: python3 ci/check_zap_rules.py ci/zap-rules.tsv
       - name: OWASP ZAP baseline (pasif; FAIL memblokir, WARN dilaporkan)
         run: ci/run-zap.sh
       - name: Log container bila gagal
